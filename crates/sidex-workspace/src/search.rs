@@ -1337,6 +1337,48 @@ mod tests {
     }
 
     #[test]
+    fn whole_word_ignores_identifier_suffixes() {
+        let tmp = TempDir::new().unwrap();
+        fs::write(tmp.path().join("ids.txt"), "xyz\nxyz_z\nxyz_z_t\nxyz z\n").unwrap();
+
+        let query = SearchQuery {
+            pattern: "xyz".to_string(),
+            is_regex: false,
+            case_sensitive: false,
+            whole_word: true,
+            max_results: None,
+        };
+        let results = SearchEngine::search(tmp.path(), &query).unwrap();
+
+        // `_` is a word character, so only the standalone occurrences match and
+        // `xyz_z` / `xyz_z_t` are left out.
+        assert_eq!(results.len(), 2, "unexpected matches: {results:#?}");
+        assert!(
+            results.iter().all(|r| !r.line_text.contains("xyz_z")),
+            "identifier suffixes must not match: {results:#?}"
+        );
+    }
+
+    #[test]
+    fn whole_word_disabled_matches_identifier_suffixes() {
+        let tmp = TempDir::new().unwrap();
+        fs::write(tmp.path().join("ids.txt"), "xyz\nxyz_z\nxyz_z_t\nxyz z\n").unwrap();
+
+        let query = SearchQuery {
+            pattern: "xyz".to_string(),
+            is_regex: false,
+            case_sensitive: false,
+            whole_word: false,
+            max_results: None,
+        };
+        let results = SearchEngine::search(tmp.path(), &query).unwrap();
+
+        // Without the toggle every occurrence matches, which is the behaviour a
+        // plain substring search is expected to have.
+        assert_eq!(results.len(), 4, "unexpected matches: {results:#?}");
+    }
+
+    #[test]
     fn regex_search() {
         let tmp = setup();
         let query = SearchQuery {

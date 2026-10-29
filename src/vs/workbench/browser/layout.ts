@@ -3587,10 +3587,16 @@ const LayoutStateKeys = {
 		true
 	),
 	SIDEX_HIDDEN: new RuntimeStateKey<boolean>(
-		'sidex.hidden',
+		// `sidexPanel.hidden` (not `sidex.hidden`): the panel used to be open by
+		// default, and that `false` was already persisted per workspace, so a
+		// renamed key is what lets the new default take effect for existing
+		// workspaces. Users that open the panel keep it open from then on.
+		'sidexPanel.hidden',
 		StorageScope.WORKSPACE,
 		StorageTarget.MACHINE,
-		false
+		// The Sidex (AI) panel starts closed, like the secondary sidebar: it is
+		// opt-in and opened with its status bar entry / Cmd+Shift+I.
+		true
 	),
 	STATUSBAR_HIDDEN: new RuntimeStateKey<boolean>(
 		'statusBar.hidden',

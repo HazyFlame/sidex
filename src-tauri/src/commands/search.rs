@@ -35,11 +35,25 @@ pub struct SearchTextOptions {
     pub max_results: Option<usize>,
     pub case_sensitive: Option<bool>,
     pub is_regex: Option<bool>,
+    /// "Match Whole Word" toggle of the search view; without it a query like
+    /// `xyz` also matches `xyz_z` and `xyz_z_t`.
+    pub whole_word: Option<bool>,
     #[allow(dead_code)]
     pub include_hidden: Option<bool>,
     pub include: Option<Vec<String>>,
     pub exclude: Option<Vec<String>>,
     pub max_file_size: Option<u64>,
+}
+
+/// Maps the wire options of `search_text` onto the engine query.
+fn build_text_query(query: String, options: Option<&SearchTextOptions>) -> CrateSearchQuery {
+    CrateSearchQuery {
+        pattern: query,
+        is_regex: options.and_then(|o| o.is_regex).unwrap_or(false),
+        case_sensitive: options.and_then(|o| o.case_sensitive).unwrap_or(false),
+        whole_word: options.and_then(|o| o.whole_word).unwrap_or(false),
+        max_results: options.and_then(|o| o.max_results),
+    }
 }
 
 #[tauri::command]
@@ -88,13 +102,7 @@ pub async fn search_text(
         let opts_ref = options.as_ref();
         let query_len = query.len();
 
-        let crate_query = CrateSearchQuery {
-            pattern: query,
-            is_regex: opts_ref.and_then(|o| o.is_regex).unwrap_or(false),
-            case_sensitive: opts_ref.and_then(|o| o.case_sensitive).unwrap_or(false),
-            whole_word: false,
-            max_results: opts_ref.and_then(|o| o.max_results),
-        };
+        let crate_query = build_text_query(query, opts_ref);
 
         let crate_opts = CrateSearchOptions {
             include_patterns: opts_ref.and_then(|o| o.include.clone()).unwrap_or_default(),
@@ -350,4 +358,35 @@ pub fn search_workspace_replace_apply(
             .map(|(p, e)| (p.to_string_lossy().into_owned(), e))
             .collect(),
     })
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn text_options(whole_word: bool) -> SearchTextOptions {
+        SearchTextOptions {
+            max_results: None,
+            case_sensitive: Some(false),
+            is_regex: Some(false),
+            whole_word: Some(whole_word),
+            include_hidden: None,
+            include: None,
+            exclude: None,
+            max_file_size: None,
+        }
+    }
+
+    #[test]
+    fn whole_word_option_is_forwarded_to_the_engine() {
+        let enabled = build_text_query("xyz".to_string(), Some(&text_options(true)));
+        assert!(enabled.whole_word);
+
+        let disabled = build_text_query("xyz".to_string(), Some(&text_options(false)));
+        assert!(!disabled.whole_word);
+
+        // Older frontends do not send the flag at all.
+        let missing = build_text_query("xyz".to_string(), None);
+        assert!(!missing.whole_word);
+    }
 }

@@ -86,6 +86,9 @@ class TauriSearchProvider extends Disposable implements ISearchResultProvider {
 						max_results: query.maxResults ?? 500,
 						case_sensitive: query.contentPattern.isCaseSensitive ?? false,
 						is_regex: query.contentPattern.isRegExp ?? false,
+						// "Match Whole Word" toggle of the search view; the engine
+						// wraps the pattern in word boundaries when it is set.
+						whole_word: query.contentPattern.isWordMatch ?? false,
 						include: globList(query.includePattern),
 						exclude: globList(query.excludePattern)
 					}

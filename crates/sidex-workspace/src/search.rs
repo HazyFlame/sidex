@@ -531,14 +531,18 @@ fn read_text_lossy(path: &Path) -> Option<String> {
     Some(String::from_utf8_lossy(&bytes).into_owned())
 }
 
-/// Directories that are never worth walking: VCS metadata, build output and
-/// package caches. Without this the text search descends into `.git/`,
-/// `node_modules/`, `target/`, … and the walk dominates the query — v0.1.2
-/// pruned these (`ALWAYS_SKIP` in the old command layer) and searched large
-/// repositories instantly.
+/// Directories that are never worth walking: VCS metadata. `.git/` is not
+/// covered by `.gitignore` (git ignores itself), so it has to be pruned here.
+///
+/// Build output (`target/`, `build/`, `dist/`, `out/`) and package caches
+/// (`node_modules/`) are deliberately *not* hardcoded: only ignore files and
+/// the user's `search.exclude`/`files.exclude` settings decide what is
+/// skipped. A repository can legitimately track its build output — a Java/Ant
+/// layout such as `smcs/target/conf/api.properties` — and pruning it by name
+/// hid those files from search unless they happened to be open in an editor.
 fn should_prune_dir(entry: &ignore::DirEntry) -> bool {
     entry.file_type().is_some_and(|ft| ft.is_dir())
-        && ALWAYS_SKIP_DIRS.contains(&entry.file_name().to_string_lossy().as_ref())
+        && VCS_SKIP_DIRS.contains(&entry.file_name().to_string_lossy().as_ref())
 }
 
 /// Stream the searchable files of a tree.
@@ -1123,17 +1127,9 @@ impl SearchEngine {
 // Fuzzy file search (ported from src-tauri/src/commands/search.rs)
 // ---------------------------------------------------------------------------
 
-static ALWAYS_SKIP_DIRS: &[&str] = &[
-    "node_modules",
-    "target",
-    ".git",
-    "dist",
-    "build",
-    "out",
-    "__pycache__",
-    ".next",
-    ".cache",
-];
+/// VCS metadata only. Build output and package caches are left to ignore
+/// files and the user's exclude settings (see [`should_prune_dir`]).
+static VCS_SKIP_DIRS: &[&str] = &[".git", ".hg", ".svn", ".jj", ".bzr"];
 
 /// A file matched by fuzzy filename search.
 #[derive(Debug, Clone, Serialize)]
@@ -1157,7 +1153,7 @@ fn should_skip_entry(entry: &walkdir::DirEntry, include_hidden: bool) -> bool {
     if !include_hidden && name.starts_with('.') {
         return true;
     }
-    if entry.file_type().is_dir() && ALWAYS_SKIP_DIRS.contains(&name.as_ref()) {
+    if entry.file_type().is_dir() && VCS_SKIP_DIRS.contains(&name.as_ref()) {
         return true;
     }
     false
@@ -1621,6 +1617,80 @@ mod tests {
         let path = tmp.path().join("blob.bin");
         fs::write(&path, b"\x7fELF\x02\x01\x00needle").unwrap();
         assert!(read_text_lossy(&path).is_none());
+    }
+
+    /// A `target/` directory that the repository actually tracks (Java/Ant
+    /// layouts, deployed config) must be searched: only ignore files and the
+    /// user's exclude settings decide what is build output. The hardcoded
+    /// build-dir list used to hide `smcs/target/conf/api.properties` while the
+    /// same file was found as soon as it was open in an editor.
+    #[test]
+    fn search_includes_build_output_dirs() {
+        let tmp = TempDir::new().unwrap();
+        let conf = tmp.path().join("target").join("conf");
+        fs::create_dir_all(&conf).unwrap();
+        fs::write(conf.join("api.properties"), "url=x\npay_commitTrans=1\n").unwrap();
+
+        let query = SearchQuery {
+            pattern: "pay_commitTrans".into(),
+            is_regex: false,
+            case_sensitive: true,
+            whole_word: false,
+            max_results: None,
+        };
+        let results =
+            SearchEngine::search_with_options(tmp.path(), &query, &SearchOptions::default())
+                .unwrap();
+        assert_eq!(results.len(), 1, "expected the hit under target/conf");
+        assert!(
+            results[0].path.ends_with("target/conf/api.properties")
+                || results[0]
+                    .path
+                    .to_string_lossy()
+                    .ends_with("target\\conf\\api.properties")
+        );
+    }
+
+    /// VCS metadata is never useful as search content, and it is not covered by
+    /// `.gitignore` (`.git` ignores itself), so it stays pruned.
+    #[test]
+    fn search_skips_vcs_metadata() {
+        let tmp = TempDir::new().unwrap();
+        fs::create_dir_all(tmp.path().join(".git")).unwrap();
+        fs::write(tmp.path().join(".git").join("config"), "needle = 1\n").unwrap();
+        fs::write(tmp.path().join("main.txt"), "needle\n").unwrap();
+
+        let query = SearchQuery {
+            pattern: "needle".into(),
+            is_regex: false,
+            case_sensitive: true,
+            whole_word: false,
+            max_results: None,
+        };
+        let results =
+            SearchEngine::search_with_options(tmp.path(), &query, &SearchOptions::default())
+                .unwrap();
+        assert_eq!(results.len(), 1, "only main.txt should match");
+        assert!(results[0].path.ends_with("main.txt"));
+    }
+
+    #[test]
+    fn fuzzy_search_includes_build_output_dirs() {
+        let tmp = TempDir::new().unwrap();
+        let conf = tmp.path().join("target").join("conf");
+        fs::create_dir_all(&conf).unwrap();
+        fs::write(conf.join("api.properties"), "").unwrap();
+
+        let results = search_files(
+            tmp.path(),
+            "api.properties",
+            Some(&FileSearchOptions {
+                include_hidden: Some(true),
+                ..Default::default()
+            }),
+        );
+        assert_eq!(results.len(), 1);
+        assert!(results[0].name == "api.properties");
     }
 
     #[test]

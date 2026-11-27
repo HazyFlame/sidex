@@ -14,6 +14,8 @@
  * Sources:
  *  - java, groovy (+ the html/css/scss/less/javascript/typescript/json grammars
  *    that the Vue grammar includes) come from the VS Code source tree.
+ *  - yaml (`.yml`/`.yaml`) and ini (which also contributes the `properties`
+ *    language for `.properties`/`.conf`/`.cfg`) come from the same tree.
  *  - vue comes from Vetur (MIT, https://github.com/octref/vetur).
  *
  * Usage: node scripts/fetch-language-extensions.mjs [--force]
@@ -30,6 +32,11 @@ const VSCODE_VERSION = '1.115.0';
 const VSCODE_EXTENSIONS = [
 	'java',
 	'groovy',
+	// Configuration formats: YAML, and the `ini` extension — it contributes the
+	// `properties` language for `.properties`/`.conf`/`.cfg`/`.gitconfig`, so
+	// both `.yml` and `.properties` get a language id and a TextMate grammar.
+	'yaml',
+	'ini',
 	// Dependencies of the Vue grammar (source.css, source.js, source.ts, ...) and
 	// the languages a Vue SFC embeds via `<style lang="...">` / `<script lang="...">`.
 	'html',

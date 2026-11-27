@@ -438,6 +438,15 @@ pub fn builtin_language_configurations() -> Vec<LanguageConfiguration> {
         LanguageConfiguration::builder("yaml", "YAML")
             .exts(&[".yml", ".yaml"]).line_cmt("#").off_side()
             .indent(r"^\s*[^#].*:\s*$", r"^\s*$").build(),
+        // `.properties`/`.conf`/`.cfg`/git config files are all "properties"
+        // (VS Code's `ini` extension contributes the `properties` language for
+        // them); `.ini` itself is a separate language with `;` comments.
+        LanguageConfiguration::builder("properties", "Properties")
+            .exts(&[".properties", ".conf", ".cfg", ".directory", ".gitconfig",
+                    ".gitattributes", ".gitmodules", ".editorconfig", ".repo"])
+            .filenames(&["gitconfig"]).line_cmt("#").build(),
+        LanguageConfiguration::builder("ini", "Ini")
+            .exts(&[".ini"]).line_cmt(";").build(),
         LanguageConfiguration::builder("toml", "TOML")
             .exts(&[".toml"]).line_cmt("#")
             .fold_markers(r"^\s*\[", r"^\s*$").build(),
@@ -717,6 +726,19 @@ pub fn builtin_language_configs() -> Vec<LanguageConfig> {
             .auto_close(&[("(", ")"), ("[", "]"), ("{", "}"), ("\"", "\""), ("'", "'")])
             .surround(&[("(", ")"), ("[", "]"), ("{", "}"), ("\"", "\""), ("'", "'")])
             .indent(r"^\s*[^#].*:\s*$").outdent(r"^\s*$"),
+
+        LanguageConfig::new("properties")
+            .exts(&[".properties", ".conf", ".cfg", ".directory", ".gitconfig",
+                    ".gitattributes", ".gitmodules", ".editorconfig", ".repo"])
+            .line_cmt("#")
+            .auto_close(&[("(", ")"), ("[", "]"), ("{", "}"), ("\"", "\"")])
+            .surround(&[("(", ")"), ("[", "]"), ("{", "}"), ("\"", "\""), ("'", "'")]),
+
+        LanguageConfig::new("ini")
+            .exts(&[".ini"])
+            .line_cmt(";")
+            .auto_close(&[("(", ")"), ("[", "]"), ("{", "}"), ("\"", "\""), ("'", "'")])
+            .surround(&[("(", ")"), ("[", "]"), ("{", "}"), ("\"", "\""), ("'", "'")]),
 
         LanguageConfig::new("toml")
             .exts(&[".toml"])

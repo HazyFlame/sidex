@@ -353,7 +353,7 @@ class ClientConnection {
       environment: {
         isExtensionDevelopmentDebug: false,
         appRoot: process.cwd(),
-        appName: 'SideX',
+        appName: 'ideazy',
         appHost: 'desktop',
         appUriScheme: 'sidex',
         appLanguage: 'en',

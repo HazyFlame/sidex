@@ -76,7 +76,7 @@ export class SidexUpdateContribution extends Disposable {
 
 		this._notification = this.notificationService.notify({
 			severity: Severity.Info,
-			message: `An update to SideX ${version} is available.`,
+			message: `An update to ideazy ${version} is available.`,
 			sticky: true,
 			actions: {
 				primary: [
@@ -117,14 +117,14 @@ export class SidexUpdateContribution extends Disposable {
 
 		this._notification = this.notificationService.notify({
 			severity: Severity.Info,
-			message: `SideX ${version} has been successfully downloaded and is ready to install.`,
+			message: `ideazy ${version} has been successfully downloaded and is ready to install.`,
 			sticky: true,
 			actions: {
 				primary: [
 					{
 						id: 'sidex.update.restart',
 						label: 'Restart to Update',
-						tooltip: 'Relaunch SideX to apply the update',
+						tooltip: 'Relaunch ideazy to apply the update',
 						class: undefined,
 						enabled: true,
 						run: () => {

@@ -880,7 +880,7 @@ export async function revealResourcesInOS(
 		notificationService.warn(
 			nls.localize(
 				'revealInOS.notDesktop',
-				'Revealing files in the file manager is only available in the SideX desktop app.'
+				'Revealing files in the file manager is only available in the ideazy desktop app.'
 			)
 		);
 		return;

@@ -131,7 +131,7 @@ export class PlanUsageSection implements SettingsSection {
 			empty.style.padding = '0 16px 12px';
 			empty.textContent = account.source === 'oauth'
 				? 'Plan limits will show here after this account answers a usage request.'
-				: 'API keys have no 5-hour or weekly session cap — spend below is what SideX recorded.';
+				: 'API keys have no 5-hour or weekly session cap — spend below is what ideazy recorded.';
 			card.appendChild(empty);
 		}
 
@@ -170,7 +170,7 @@ export class PlanUsageSection implements SettingsSection {
 		const tokensLeft = document.createElement('div');
 		const tokensLabel = document.createElement('div');
 		tokensLabel.className = 'sidex-settings-row-label';
-		tokensLabel.textContent = 'Tokens in SideX';
+		tokensLabel.textContent = 'Tokens in ideazy';
 		tokensLeft.appendChild(tokensLabel);
 		const tokensDesc = document.createElement('div');
 		tokensDesc.className = 'sidex-settings-row-description';
@@ -388,7 +388,7 @@ function sourceLabel(source: string): string {
 		case 'oauth': return 'Connected account';
 		case 'api_key': return 'API key';
 		case 'local': return 'Local server';
-		default: return 'Recorded in SideX';
+		default: return 'Recorded in ideazy';
 	}
 }
 

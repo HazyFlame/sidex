@@ -544,9 +544,10 @@
 }
 
 .monaco-workbench .part.titlebar > .titlebar-container > .titlebar-left > .window-appicon:not(.codicon) {
-	-webkit-mask: url('../../../media/code-icon.svg') no-repeat center center / 16px;
-	mask: url('../../../media/code-icon.svg') no-repeat center center / 16px;
-	background-color: var(--vscode-titleBar-activeForeground);
+	background-image: url('../../../media/ideazy-logo.png');
+	background-position: center center;
+	background-repeat: no-repeat;
+	background-size: 20px 20px;
 }
 
 .monaco-workbench .part.titlebar > .titlebar-container > .titlebar-left > .window-appicon.codicon {

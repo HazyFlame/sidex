@@ -664,7 +664,7 @@ export class ModelsSection implements SettingsSection {
 
 		const desc = document.createElement('div');
 		desc.className = 'sidex-settings-row-description sidex-settings-section-desc';
-		desc.textContent = 'Credentials and model servers SideX can use without any setup. No account required.';
+		desc.textContent = 'Credentials and model servers ideazy can use without any setup. No account required.';
 		section.appendChild(desc);
 
 		const card = document.createElement('div');
@@ -800,8 +800,8 @@ export class ModelsSection implements SettingsSection {
 			return showConfirmDialog({
 				title: `Disconnect ${account.displayName}?`,
 				body: [
-					`SideX will stop using your ${account.displayName} login for ${account.provider} models.`,
-					'Your login itself is untouched — this only stops SideX reading it.'
+					`ideazy will stop using your ${account.displayName} login for ${account.provider} models.`,
+					'Your login itself is untouched — this only stops ideazy reading it.'
 				],
 				confirmLabel: 'Disconnect',
 				danger: true
@@ -810,7 +810,7 @@ export class ModelsSection implements SettingsSection {
 
 		const who = account.accountEmail ?? 'the account signed in on this machine';
 		const body = [
-			`SideX will use your ${account.displayName} login (${who}) to run ${account.provider} models.`,
+			`ideazy will use your ${account.displayName} login (${who}) to run ${account.provider} models.`,
 			`The credential is read from ${account.location} and passed only to the agent server running on your own machine. It is never sent anywhere else, and never shown in the app.`
 		];
 

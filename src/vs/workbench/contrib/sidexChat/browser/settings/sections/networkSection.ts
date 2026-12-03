@@ -125,7 +125,7 @@ export class NetworkSection implements SettingsSection {
 		left.appendChild(label);
 		const desc = document.createElement('div');
 		desc.className = 'sidex-settings-row-description';
-		desc.textContent = 'These domains must be accessible for SideX to function: your configured AI provider(s), the extension marketplace, and update checks. Add them to your firewall or proxy allowlist.';
+		desc.textContent = 'These domains must be accessible for ideazy to function: your configured AI provider(s), the extension marketplace, and update checks. Add them to your firewall or proxy allowlist.';
 		left.appendChild(desc);
 		const note = document.createElement('div');
 		note.className = 'sidex-settings-row-description';

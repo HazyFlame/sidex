@@ -799,8 +799,8 @@ export class BrowserTitlebarPart extends Part implements ITitlebarPart {
 						SidexSettingsPanel.getInstance().toggle();
 					}).catch(() => { /* panel is optional */ });
 				};
-				actions.push(toAction({ id: 'sidex.profile.settings', label: 'SideX Settings', run: openSidexSettings }));
-				actions.push(toAction({ id: 'sidex.profile.usage', label: 'SideX Usage', run: openSidexSettings }));
+				actions.push(toAction({ id: 'sidex.profile.settings', label: 'ideazy Settings', run: openSidexSettings }));
+				actions.push(toAction({ id: 'sidex.profile.usage', label: 'ideazy Usage', run: openSidexSettings }));
 
 				actions.push(new Separator());
 
@@ -986,7 +986,7 @@ export class BrowserTitlebarPart extends Part implements ITitlebarPart {
 			if (!this.projectNameElement) { return; }
 			const workspace = this.workspaceContextService.getWorkspace();
 			const name = this.labelService.getWorkspaceLabel(workspace);
-			this.projectNameElement.textContent = name || 'SideX';
+			this.projectNameElement.textContent = name || 'ideazy';
 		} catch { /* ignore during workspace transitions */ }
 	}
 

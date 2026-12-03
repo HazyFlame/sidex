@@ -107,22 +107,7 @@ export class SidexChatViewPane extends ViewPane {
 
 		this._welcomeEl = DOM.append(this._messagesEl, $('div.sc-welcome'));
 
-		const logoSvg = `<svg class="sc-welcome-logo" viewBox="0 0 150 150" fill="none" xmlns="http://www.w3.org/2000/svg">
-<defs>
-  <clipPath id="sx_holes">
-    <path d="M0 0h150v150H0z M37.5 62.5h25v25h-25z M87.5 62.5h25v25h-25z" clip-rule="evenodd"/>
-  </clipPath>
-</defs>
-<g clip-path="url(#sx_holes)">
-  <rect x="0" y="0" width="50" height="50" fill="currentColor"/>
-  <rect x="100" y="0" width="50" height="50" fill="currentColor"/>
-  <rect x="25" y="50" width="50" height="50" fill="currentColor"/>
-  <rect x="75" y="50" width="50" height="50" fill="currentColor"/>
-  <rect x="50" y="100" width="50" height="50" fill="currentColor"/>
-</g>
-</svg>`;
-
-		this._welcomeEl.innerHTML = logoSvg;
+		this._welcomeEl.innerHTML = '<div class="sc-welcome-logo" role="img" aria-label="ideazy"></div>';
 
 		this._input = new ChatInput(this.chatService);
 		this._input.appendTo(parent);

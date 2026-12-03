@@ -163,7 +163,7 @@ export class GeneralSection implements SettingsSection {
 		const card = this._createCard(container);
 		this._addToggleRow(card,
 			'Data Sharing',
-			'Help improve SideX by sharing anonymous usage data. No code or personal information is ever collected.',
+			'Help improve ideazy by sharing anonymous usage data. No code or personal information is ever collected.',
 			'sidex.general.dataSharing', this._getSetting('dataSharing', true) as boolean);
 	}
 

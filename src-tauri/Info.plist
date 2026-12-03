@@ -3,18 +3,18 @@
 <plist version="1.0">
 <dict>
 	<key>NSDocumentsFolderUsageDescription</key>
-	<string>SideX needs access to read and edit your code files.</string>
+	<string>ideazy needs access to read and edit your code files.</string>
 	<key>NSDesktopFolderUsageDescription</key>
-	<string>SideX needs access to read and edit code files on your Desktop.</string>
+	<string>ideazy needs access to read and edit code files on your Desktop.</string>
 	<key>NSDownloadsFolderUsageDescription</key>
-	<string>SideX needs access to read and edit code files in your Downloads folder.</string>
+	<string>ideazy needs access to read and edit code files in your Downloads folder.</string>
 	<key>NSFileProviderPresenceUsageDescription</key>
-	<string>SideX uses file presence to track code changes.</string>
+	<string>ideazy uses file presence to track code changes.</string>
 	<key>NSAppleEventsUsageDescription</key>
-	<string>SideX uses Apple Events to automate editor workflows.</string>
+	<string>ideazy uses Apple Events to automate editor workflows.</string>
 	<key>NSRemovableVolumesUsageDescription</key>
-	<string>SideX needs access to read and edit code on removable volumes.</string>
+	<string>ideazy needs access to read and edit code on removable volumes.</string>
 	<key>NSNetworkVolumesUsageDescription</key>
-	<string>SideX needs access to read and edit code on network volumes.</string>
+	<string>ideazy needs access to read and edit code on network volumes.</string>
 </dict>
 </plist>

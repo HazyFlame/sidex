@@ -187,7 +187,7 @@ pub fn terminal_spawn(
 
     cmd.env("TERM", "xterm-256color");
     cmd.env("COLORTERM", "truecolor");
-    cmd.env("TERM_PROGRAM", "SideX");
+    cmd.env("TERM_PROGRAM", "ideazy");
 
     if let Ok(home) = std::env::var("HOME") {
         cmd.env("HOME", &home);

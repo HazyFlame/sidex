@@ -603,10 +603,11 @@
 }
 
 .sc-welcome-logo {
-	width: 48px;
-	height: 48px;
-	color: var(--vscode-foreground);
-	opacity: 0.35;
+	width: 56px;
+	height: 56px;
+	background: url('../../../../browser/media/ideazy-logo.png') center center / contain no-repeat;
+	border-radius: 12px;
+	opacity: 0.9;
 }
 
 /* ===== User Message ===== */

@@ -115,13 +115,13 @@ async function boot() {
 			}
 		},
 		windowIndicator: {
-			label: folderParam ? decodeURIComponent(folderParam.split('/').pop() || 'SideX') : 'SideX',
-			tooltip: 'SideX — Tauri Code Editor',
+			label: folderParam ? decodeURIComponent(folderParam.split('/').pop() || 'ideazy') : 'ideazy',
+			tooltip: 'ideazy — Tauri Code Editor',
 			command: undefined
 		},
 		productConfiguration: {
-			nameShort: 'SideX',
-			nameLong: 'SideX',
+			nameShort: 'ideazy',
+			nameLong: 'ideazy',
 			applicationName: 'sidex',
 			dataFolderName: '.sidex',
 			version: '1.110.0',
@@ -554,7 +554,7 @@ boot().catch(err => {
 	const container = document.createElement('div');
 	container.style.cssText = 'padding:40px;color:#ccc;font-family:system-ui';
 	const h2 = document.createElement('h2');
-	h2.textContent = 'SideX failed to start';
+	h2.textContent = 'ideazy failed to start';
 	const pre = document.createElement('pre');
 	pre.style.cssText = 'color:#f88;white-space:pre-wrap';
 	pre.textContent = (err as Error)?.stack || String(err);

@@ -339,8 +339,8 @@ fn build_menu(app: &tauri::AppHandle) -> tauri::Result<Menu<tauri::Wry>> {
         .separator()
         .build()?;
 
-    let sidex_menu = SubmenuBuilder::with_id(app, "sidex_menu", "SideX")
-        .item(&PredefinedMenuItem::about(app, Some("About SideX"), None)?)
+    let sidex_menu = SubmenuBuilder::with_id(app, "sidex_menu", "ideazy")
+        .item(&PredefinedMenuItem::about(app, Some("About ideazy"), None)?)
         .separator()
         .item(&PredefinedMenuItem::services(app, None)?)
         .separator()

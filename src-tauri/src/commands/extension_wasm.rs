@@ -1426,7 +1426,7 @@ impl wit_bindings::sidex::extension::host_api::Host for WasmHostState {
     // ── Environment ──────────────────────────────────────────────────────────
 
     fn env_app_name(&mut self) -> String {
-        "SideX".to_string()
+        "ideazy".to_string()
     }
     fn env_app_root(&mut self) -> String {
         std::env::current_exe()

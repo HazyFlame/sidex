@@ -63,8 +63,8 @@ else {
 	if (Object.keys(product).length === 0) {
 		Object.assign(product, {
 			version: '1.110.0',
-			nameShort: 'SideX',
-			nameLong: 'SideX',
+			nameShort: 'ideazy',
+			nameLong: 'ideazy',
 			applicationName: 'sidex',
 			dataFolderName: '.sidex',
 			urlProtocol: 'sidex',

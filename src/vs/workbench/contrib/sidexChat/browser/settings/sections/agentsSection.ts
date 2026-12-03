@@ -161,10 +161,10 @@ export class AgentsSection implements SettingsSection {
 
 		const card = this._createCard(container);
 
-		this._createToggleRow(card, 'Commit Attribution', 'Mark commits as \'Made with SideX\'',
+		this._createToggleRow(card, 'Commit Attribution', 'Mark commits as \'Made with ideazy\'',
 			'sidex.agents.commitAttribution', this._getSetting('commitAttribution', true) as boolean);
 
-		this._createToggleRow(card, 'PR Attribution', 'Mark pull requests as made with SideX',
+		this._createToggleRow(card, 'PR Attribution', 'Mark pull requests as made with ideazy',
 			'sidex.agents.prAttribution', this._getSetting('prAttribution', true) as boolean);
 	}
 

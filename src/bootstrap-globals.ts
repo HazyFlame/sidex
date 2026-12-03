@@ -9,8 +9,8 @@
 (globalThis as any)._VSCODE_NLS_LANGUAGE = 'en';
 
 (globalThis as any)._VSCODE_PRODUCT_JSON = {
-	nameShort: 'SideX',
-	nameLong: 'SideX',
+	nameShort: 'ideazy',
+	nameLong: 'ideazy',
 	applicationName: 'sidex',
 	dataFolderName: '.sidex',
 	urlProtocol: 'sidex',

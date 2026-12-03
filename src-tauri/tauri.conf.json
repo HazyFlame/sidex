@@ -1,6 +1,6 @@
 {
   "$schema": "../node_modules/@tauri-apps/cli/config.schema.json",
-  "productName": "SideX",
+  "productName": "ideazy",
   "version": "0.1.3",
   "identifier": "dev.sidex.app",
   "build": {
@@ -12,7 +12,7 @@
   "app": {
     "windows": [
       {
-        "title": "SideX",
+        "title": "ideazy",
         "width": 1280,
         "height": 800,
         "minWidth": 800,
@@ -50,7 +50,7 @@
     "copyright": "Copyright \u00a9 2026 Siden Technologies Inc. All rights reserved.",
     "category": "DeveloperTool",
     "shortDescription": "A fast, open-source code editor.",
-    "longDescription": "SideX is a fast, lightweight, open-source code editor built for developers.",
+    "longDescription": "ideazy is a fast, lightweight, open-source code editor built for developers.",
     "resources": [
       "extension-host/*",
       "shell-integration/*"

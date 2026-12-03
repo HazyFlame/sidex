@@ -40,7 +40,7 @@ const CACHE_TTL_SECS: u64 = 300;
 fn build_http_client() -> reqwest::Client {
     reqwest::Client::builder()
         .user_agent(concat!(
-            "SideX/",
+            "ideazy/",
             env!("CARGO_PKG_VERSION"),
             " (+https://github.com/sidenai/sidex)"
         ))

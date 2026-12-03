@@ -197,7 +197,7 @@ export class SidexLearningService extends Disposable {
 			sections[fact.category]?.push(`- ${fact.content}`);
 		}
 
-		let content = '# Sidex Workspace Memory\n\n';
+		let content = '# ideazy Workspace Memory\n\n';
 		content += '*Auto-generated from chat sessions. Do not edit manually.*\n\n';
 
 		if (sections.preference.length > 0) {

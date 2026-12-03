@@ -376,7 +376,7 @@ export class SidexChatService extends Disposable implements ISidexChatService {
 	 * serves only the local user, so no token is attached.
 	 */
 	private _buildStreamUrl(): string {
-		const version = this.productService.version || '0.1.3';
+		const version = this.productService.version || '1.0.0';
 		return `${this._serverUrl}/v1/stream?version=${encodeURIComponent(version)}`;
 	}
 

@@ -248,7 +248,7 @@ class SidexNativeTokenizationSupport implements ITokenizationSupport, IDisposabl
 	}
 
 	tokenize(_line: string, _hasEOL: boolean, _state: IState): TokenizationResult {
-		throw new Error('SidexNativeTokenizationSupport: plain tokenize() not supported');
+		throw new Error('ideazyNativeTokenizationSupport: plain tokenize() not supported');
 	}
 
 	tokenizeEncoded(_line: string, _hasEOL: boolean, state: IState): EncodedTokenizationResult {

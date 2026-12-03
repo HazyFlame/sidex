@@ -1,6 +1,6 @@
 /*---------------------------------------------------------------------------------------------
  *  SideX - A fast, native code editor
- *  Copyright (c) Siden Technologies, Inc. MIT Licensed.
+ *  Copyright (c) Azy Ecosystem. MIT Licensed.
  *--------------------------------------------------------------------------------------------*/
 
 import { WorkspaceFileEditOptions } from '../../../../editor/common/languages.js';

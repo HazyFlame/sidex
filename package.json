@@ -1,6 +1,7 @@
 {
   "name": "ideazy",
   "version": "1.0.0",
+  "author": "Azy Ecosystem",
   "type": "module",
   "scripts": {
     "setup": "node scripts/generate-extension-meta.js",

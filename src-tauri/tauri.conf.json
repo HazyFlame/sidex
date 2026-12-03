@@ -47,7 +47,8 @@
   "bundle": {
     "active": true,
     "targets": "all",
-    "copyright": "Copyright \u00a9 2026 Siden Technologies Inc. All rights reserved.",
+    "publisher": "Azy Ecosystem",
+    "copyright": "Copyright \u00a9 2026 Azy Ecosystem. All rights reserved.",
     "category": "DeveloperTool",
     "shortDescription": "A fast, open-source code editor.",
     "longDescription": "ideazy is a fast, lightweight, open-source code editor built for developers.",

@@ -1,6 +1,6 @@
 /*---------------------------------------------------------------------------------------------
  *  SideX - A fast, native code editor
- *  Copyright (c) Siden Technologies, Inc. MIT Licensed.
+ *  Copyright (c) Azy Ecosystem. MIT Licensed.
  *--------------------------------------------------------------------------------------------*/
 
 import { dispose, IDisposable, IReference } from '../../../../base/common/lifecycle.js';

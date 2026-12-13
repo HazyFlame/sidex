@@ -63,6 +63,9 @@ sidexai/aws-credentials.json
 # ── Tauri generated ──────────────────────────────────────────────────────────
 src-tauri/gen/
 
+# ── Tauri icon generation scratch (source of truth is /logo.png) ─────────────
+.icon-build/
+
 # ── Test / Coverage ──────────────────────────────────────────────────────────
 coverage/
 .nyc_output/

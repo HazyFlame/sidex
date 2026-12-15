@@ -63,6 +63,10 @@ sidexai/aws-credentials.json
 # ── Tauri generated ──────────────────────────────────────────────────────────
 src-tauri/gen/
 
+# ── Go agent server binary (built by `npm run server:build`) ─────────────────
+src-tauri/restazy-server
+src-tauri/restazy-server.exe
+
 # ── Tauri icon generation scratch (source of truth is /logo.png) ─────────────
 .icon-build/
 

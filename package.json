@@ -6,7 +6,7 @@
   "scripts": {
     "setup": "node scripts/generate-extension-meta.js",
     "setup:languages": "node scripts/fetch-language-extensions.mjs",
-    "server:build": "cd sidexai/sidex-server && go build -tags fts5 -o sidex-server ./cmd/server",
+    "server:build": "node scripts/build-server.mjs",
     "setup:full": "bash scripts/setup-extensions.sh && node scripts/generate-extension-meta.js",
     "dev": "npm run setup && node --max-old-space-size=8192 node_modules/vite/bin/vite.js",
     "build": "npm run setup && node --max-old-space-size=12288 node_modules/vite/bin/vite.js build && npm run build:workers",

@@ -94,8 +94,14 @@ The agent server executes shell commands and edits files on your behalf — that
 The agent server needs **Go 1.26 or later** to build (see [`sidexai/sidex-server/go.mod`](./sidexai/sidex-server/go.mod)):
 
 ```bash
+npm run server:build
+```
+
+That compiles `restazy-server` and copies it to `src-tauri/` so the installer bundles it next to `ideazy.exe`. Running the Go command directly also works for `tauri dev`:
+
+```bash
 cd sidexai/sidex-server
-go build -tags fts5 -o sidex-server ./cmd/server
+go build -tags fts5 -o restazy-server ./cmd/server
 ```
 
 The app looks for a binary at that path automatically when running from a source checkout. Without it, everything except the chat panel works normally. See [`sidexai/sidex-server/.env.example`](./sidexai/sidex-server/.env.example) if you'd rather run the server yourself instead of letting the app manage it.

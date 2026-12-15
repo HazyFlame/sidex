@@ -1,5 +1,5 @@
 /*---------------------------------------------------------------------------------------------
- *  Sidex Chat Service — WebSocket client for sidex-server with full workspace context
+ *  Sidex Chat Service — WebSocket client for restazy-server with full workspace context
  *--------------------------------------------------------------------------------------------*/
 
 import { Emitter, Event } from '../../../../base/common/event.js';
@@ -458,7 +458,7 @@ export class SidexChatService extends Disposable implements ISidexChatService {
 				this._setConnectionState('disconnected');
 				if (this._reconnectAttempts === 0) {
 					const why = ep.error?.trim()
-						|| 'The local AI server is not running. Chat cannot send until sidex-server is built and the app is restarted.';
+						|| 'The local AI server is not running. Chat cannot send until restazy-server is built and the app is restarted.';
 					this._onDidReceiveChunk.fire({ type: 'error', content: why } as IStreamChunk);
 				}
 				this._scheduleReconnect();

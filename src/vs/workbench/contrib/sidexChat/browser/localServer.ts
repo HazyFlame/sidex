@@ -1,7 +1,7 @@
 /*---------------------------------------------------------------------------------------------
  *  Local agent server endpoint.
  *
- *  SideX runs its own `sidex-server` on loopback (see `src-tauri/src/server.rs`).
+ *  ideazy runs its own `restazy-server` on loopback (see `src-tauri/src/server.rs`).
  *  The port is chosen at launch, so it has to be asked for rather than assumed.
  *  This module resolves it once and hands the result to every caller that needs
  *  to open a socket — chat, autocomplete and inline edit.

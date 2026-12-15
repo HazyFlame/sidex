@@ -41,7 +41,7 @@ Check [Issues](https://github.com/Sidenai/sidex/issues) for open tasks. If you d
 
 ### Go (`sidexai/sidex-server`)
 - This is the agent server: agent loop, tools, MCP, memory, context compression
-- Build with `go build -tags fts5 -o sidex-server ./cmd/server` from `sidexai/sidex-server`
+- Build with `go build -tags fts5 -o restazy-server ./cmd/server` from `sidexai/sidex-server` (or `npm run server:build` from the repo root, which also stages it for the Tauri bundle)
 - It must keep working with no account and no hosted service — credentials come from its process environment only (`SIDEX_PROVIDER_<PROVIDER>_KEY` / `_BASE_URL` / `_AUTH`), never a config file
 - Test against a provider you have your own credentials for; there's no shared or hosted backend to test against
 

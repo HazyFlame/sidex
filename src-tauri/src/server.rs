@@ -1,6 +1,6 @@
 //! Local agent server supervisor.
 //!
-//! SideX's agent loop, tools, MCP and memory all live in `sidex-server`. With
+//! SideX's agent loop, tools, MCP and memory all live in `restazy-server`. With
 //! no account there is no hosted instance to talk to, so the app runs its own
 //! copy: a child process bound to loopback, started on launch and stopped when
 //! the app exits.
@@ -51,9 +51,9 @@ const WATCHDOG_POLL_INTERVAL: Duration = Duration::from_secs(5);
 
 /// Name of the server executable, as bundled and as built in development.
 #[cfg(windows)]
-const SERVER_BIN: &str = "sidex-server.exe";
+const SERVER_BIN: &str = "restazy-server.exe";
 #[cfg(not(windows))]
-const SERVER_BIN: &str = "sidex-server";
+const SERVER_BIN: &str = "restazy-server";
 
 /// The running child, or `None` when the server could not be started.
 struct ServerProc {
@@ -139,7 +139,7 @@ impl LocalServer {
         match child.try_wait() {
             Ok(None) => true,
             Ok(Some(status)) => {
-                log::warn!("[sidex-server] exited unexpectedly ({status})");
+                log::warn!("[restazy-server] exited unexpectedly ({status})");
                 p.error = Some(format!("server exited unexpectedly ({status})"));
                 p.child = None;
                 false
@@ -147,7 +147,7 @@ impl LocalServer {
             Err(e) => {
                 // Can't reason about this handle any more; treat it as gone
                 // rather than claim a liveness we can't verify.
-                log::warn!("[sidex-server] could not check child status: {e}");
+                log::warn!("[restazy-server] could not check child status: {e}");
                 p.child = None;
                 false
             }
@@ -174,7 +174,7 @@ impl LocalServer {
             if let Some(mut child) = p.child.take() {
                 let _ = child.kill();
                 let _ = child.wait();
-                log::info!("[sidex-server] stopped");
+                log::info!("[restazy-server] stopped");
             }
         });
     }
@@ -299,9 +299,9 @@ fn pipe_logs(child: &mut Child) {
     std::thread::spawn(move || {
         for line in BufReader::new(stderr).lines().map_while(Result::ok) {
             if looks_like_a_problem(&line) {
-                log::warn!("[sidex-server] {line}");
+                log::warn!("[restazy-server] {line}");
             } else {
-                log::debug!("[sidex-server] {line}");
+                log::debug!("[restazy-server] {line}");
             }
         }
     });
@@ -319,7 +319,7 @@ fn looks_like_a_problem(line: &str) -> bool {
         .any(|kw| lower.contains(kw))
 }
 
-/// A previous `tauri dev` / crash can leave `sidex-server` running with
+/// A previous `tauri dev` / crash can leave `restazy-server` running with
 /// `~/.sidex/state.db` locked. The next spawn then sits on that lock until
 /// the health timeout, never binds, and the UI talks to an empty port.
 fn kill_orphan_servers(bin: &Path) {
@@ -331,7 +331,7 @@ fn kill_orphan_servers(bin: &Path) {
         return;
     }
     for pid in String::from_utf8_lossy(&out.stdout).split_whitespace() {
-        log::warn!("[sidex-server] stopping leftover process {pid} ({bin_s})");
+        log::warn!("[restazy-server] stopping leftover process {pid} ({bin_s})");
         let _ = Command::new("kill").arg("-TERM").arg(pid).status();
     }
     std::thread::sleep(Duration::from_millis(300));
@@ -415,7 +415,7 @@ fn watch_for_crash(
         }
 
         if restarts_left == 0 {
-            log::error!("[sidex-server] crashed repeatedly; giving up automatic restarts");
+            log::error!("[restazy-server] crashed repeatedly; giving up automatic restarts");
             server.with_proc(|p| {
                 if p.generation == generation {
                     p.error = Some("server crashed repeatedly and was not restarted".to_string());
@@ -425,13 +425,13 @@ fn watch_for_crash(
         }
         restarts_left -= 1;
         log::warn!(
-            "[sidex-server] process exited unexpectedly; attempting restart ({restarts_left} left)"
+            "[restazy-server] process exited unexpectedly; attempting restart ({restarts_left} left)"
         );
 
         let port = match free_port() {
             Ok(p) => p,
             Err(e) => {
-                log::error!("[sidex-server] could not reserve a port for restart: {e}");
+                log::error!("[restazy-server] could not reserve a port for restart: {e}");
                 return;
             }
         };
@@ -443,14 +443,14 @@ fn watch_for_crash(
 
         match spawn_and_confirm(bin, port, provider_env, server, generation) {
             Ok(()) => {
-                log::info!("[sidex-server] recovered on 127.0.0.1:{port}");
+                log::info!("[restazy-server] recovered on 127.0.0.1:{port}");
                 server.with_proc(|p| {
                     if p.generation == generation {
                         p.error = None;
                     }
                 });
             }
-            Err(e) => log::error!("[sidex-server] restart failed: {e}"),
+            Err(e) => log::error!("[restazy-server] restart failed: {e}"),
         }
     }
 }
@@ -474,7 +474,7 @@ fn run_supervised(
 
         match spawn_and_confirm(bin, port, provider_env, server, generation) {
             Ok(()) => {
-                log::info!("[sidex-server] ready on 127.0.0.1:{port}");
+                log::info!("[restazy-server] ready on 127.0.0.1:{port}");
                 server.with_proc(|p| {
                     if p.generation == generation {
                         p.error = None;
@@ -484,7 +484,7 @@ fn run_supervised(
                 return;
             }
             Err(e) => {
-                log::error!("[sidex-server] attempt {attempt}/{MAX_SPAWN_ATTEMPTS}: {e}");
+                log::error!("[restazy-server] attempt {attempt}/{MAX_SPAWN_ATTEMPTS}: {e}");
                 let superseded = server.with_proc(|p| p.generation) != generation;
                 if attempt == MAX_SPAWN_ATTEMPTS || superseded {
                     server.with_proc(|p| {
@@ -528,11 +528,11 @@ fn start(app: &AppHandle, server: &Arc<LocalServer>) {
     server.with_proc(|p| p.error = None);
 
     let Some(bin) = find_server_binary(app) else {
-        let msg = "sidex-server binary not found. Build it with `cd sidexai/sidex-server && \
-                    go build -tags fts5 -o sidex-server ./cmd/server`, or set SIDEX_SERVER_BIN \
+        let msg = "restazy-server binary not found. Build it with `cd sidexai/sidex-server && \
+                    go build -tags fts5 -o restazy-server ./cmd/server`, or set SIDEX_SERVER_BIN \
                     to point at an existing build."
             .to_string();
-        log::warn!("[sidex-server] {msg}");
+        log::warn!("[restazy-server] {msg}");
         server.with_proc(|p| p.error = Some(msg));
         return;
     };
@@ -549,7 +549,7 @@ fn start(app: &AppHandle, server: &Arc<LocalServer>) {
         match free_port() {
             Ok(p) => p,
             Err(e) => {
-                log::error!("[sidex-server] could not reserve a port: {e}");
+                log::error!("[restazy-server] could not reserve a port: {e}");
                 server.with_proc(|p| p.error = Some(format!("could not reserve a port: {e}")));
                 return;
             }

@@ -24,6 +24,9 @@ use std::process::{Child, Command, Stdio};
 use std::sync::{Arc, Mutex};
 use std::time::{Duration, Instant};
 
+#[cfg(windows)]
+use std::os::windows::process::CommandExt;
+
 use serde::Serialize;
 use tauri::{AppHandle, Manager};
 
@@ -48,6 +51,79 @@ const MAX_CRASH_RESTARTS: u32 = 3;
 
 /// How often the crash watchdog polls the child once it's up.
 const WATCHDOG_POLL_INTERVAL: Duration = Duration::from_secs(5);
+
+/// Windows: spawn the console-subsystem server without giving it a visible
+/// console window. Without this a black `restazy-server.exe` console pops up
+/// every time the app starts; with it, the server (and any `git`/`rg` child
+/// it runs later) shares that hidden console instead of flashing windows.
+#[cfg(windows)]
+const CREATE_NO_WINDOW: u32 = 0x0800_0000;
+
+/// Windows: keep the server in a job object configured with
+/// `KILL_ON_JOB_CLOSE`. When the app process ends — cleanly, by crash, or by
+/// Task Manager — the OS closes the job handle and terminates the child, so
+/// `restazy-server` can never outlive the editor.
+// Win32 job objects have no safe std wrapper; the `unsafe` here is confined
+// to this module and limited to handle-lifetime guarantees documented below.
+#[cfg(windows)]
+#[allow(unsafe_code)]
+mod job {
+    use std::os::windows::io::AsRawHandle;
+    use std::process::Child;
+    use std::sync::OnceLock;
+
+    use windows_sys::Win32::Foundation::{CloseHandle, HANDLE};
+    use windows_sys::Win32::System::JobObjects::{
+        AssignProcessToJobObject, CreateJobObjectW, JobObjectExtendedLimitInformation,
+        SetInformationJobObject, JOBOBJECT_EXTENDED_LIMIT_INFORMATION,
+        JOB_OBJECT_LIMIT_KILL_ON_JOB_CLOSE,
+    };
+
+    struct JobHandle(HANDLE);
+    // SAFETY: the handle is owned by this process for its whole lifetime and
+    // only ever passed back to thread-safe Win32 job APIs.
+    unsafe impl Send for JobHandle {}
+    unsafe impl Sync for JobHandle {}
+
+    static JOB: OnceLock<Option<JobHandle>> = OnceLock::new();
+
+    fn job() -> Option<HANDLE> {
+        JOB.get_or_init(|| unsafe {
+            let handle = CreateJobObjectW(std::ptr::null(), std::ptr::null());
+            if handle.is_null() {
+                return None;
+            }
+            let mut info: JOBOBJECT_EXTENDED_LIMIT_INFORMATION = std::mem::zeroed();
+            info.BasicLimitInformation.LimitFlags = JOB_OBJECT_LIMIT_KILL_ON_JOB_CLOSE;
+            let ok = SetInformationJobObject(
+                handle,
+                JobObjectExtendedLimitInformation,
+                std::ptr::addr_of!(info).cast(),
+                std::mem::size_of::<JOBOBJECT_EXTENDED_LIMIT_INFORMATION>() as u32,
+            );
+            if ok == 0 {
+                CloseHandle(handle);
+                return None;
+            }
+            Some(JobHandle(handle))
+        })
+        .as_ref()
+        .map(|j| j.0)
+    }
+
+    pub fn adopt(child: &Child) {
+        let Some(job) = job() else { return };
+        let ok = unsafe { AssignProcessToJobObject(job, child.as_raw_handle() as HANDLE) };
+        if ok == 0 {
+            // The explicit `shutdown()` on exit is still the primary path;
+            // this only matters for crashes / force-kills.
+            log::warn!(
+                "[restazy-server] could not attach child to kill-on-close job: {}",
+                std::io::Error::last_os_error()
+            );
+        }
+    }
+}
 
 /// Name of the server executable, as bundled and as built in development.
 #[cfg(windows)]
@@ -360,9 +436,14 @@ fn spawn_and_confirm(
         .stdout(Stdio::null())
         .stderr(Stdio::piped());
 
+    #[cfg(windows)]
+    cmd.creation_flags(CREATE_NO_WINDOW);
+
     let mut child = cmd
         .spawn()
         .map_err(|e| format!("failed to spawn {}: {e}", bin.display()))?;
+    #[cfg(windows)]
+    job::adopt(&child);
     pipe_logs(&mut child);
 
     // Do not advertise this child as running until it answers /v1/health.

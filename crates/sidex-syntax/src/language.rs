@@ -417,6 +417,7 @@ pub fn builtin_language_configurations() -> Vec<LanguageConfiguration> {
             .indent(C_INC, C_DEC).fold_markers(C_FOLD_S, C_FOLD_E).build(),
         LanguageConfiguration::builder("html", "HTML")
             .exts(&[".html", ".htm", ".xhtml"])
+            .block_cmt("<!--", "-->")
             .indent(r"<(?!(area|base|br|col|embed|hr|img|input|link|meta|param|source|track|wbr)\b)[a-zA-Z][^/]*>",
                     r"^\s*</[a-zA-Z]")
             .fold_markers(r"<[a-zA-Z]", r"</[a-zA-Z]").build(),
@@ -497,6 +498,21 @@ pub fn builtin_language_configurations() -> Vec<LanguageConfiguration> {
             .fold_markers(r"^\s*(function|if|for|while|repeat|do)\b", r"^\s*end\b").build(),
         LanguageConfiguration::builder("r", "R")
             .exts(&[".r", ".R", ".rmd"]).line_cmt("#")
+            .indent(C_INC, C_DEC).fold_markers(C_FOLD_S, C_FOLD_E).build(),
+        // Language IDs contributed by the bundled built-in extensions that are
+        // not covered by the list above (react variants, groovy, vue family).
+        LanguageConfiguration::builder("javascriptreact", "JavaScript React")
+            .exts(&[".jsx"]).line_cmt("//").block_cmt("/*", "*/")
+            .indent(C_INC, C_DEC).fold_markers(C_FOLD_S, C_FOLD_E).build(),
+        LanguageConfiguration::builder("typescriptreact", "TypeScript React")
+            .exts(&[".tsx"]).line_cmt("//").block_cmt("/*", "*/")
+            .indent(C_INC, C_DEC).fold_markers(C_FOLD_S, C_FOLD_E).build(),
+        LanguageConfiguration::builder("groovy", "Groovy")
+            .exts(&[".groovy", ".gvy", ".gradle", ".jenkinsfile", ".nf"])
+            .line_cmt("//").block_cmt("/*", "*/")
+            .indent(C_INC, C_DEC).fold_markers(C_FOLD_S, C_FOLD_E).build(),
+        LanguageConfiguration::builder("vue", "Vue")
+            .exts(&[".vue"]).line_cmt("//").block_cmt("/*", "*/")
             .indent(C_INC, C_DEC).fold_markers(C_FOLD_S, C_FOLD_E).build(),
     ]
 }

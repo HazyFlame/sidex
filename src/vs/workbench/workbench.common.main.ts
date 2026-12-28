@@ -24,6 +24,7 @@ import '../platform/sidex/common/sidexKeymapService.js';
 
 import './api/browser/extensionHost.contribution.js';
 import './browser/workbench.contribution.js';
+import './contrib/codeEditor/browser/sidexLanguageConfiguration.js';
 
 //#endregion
 

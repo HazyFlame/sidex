@@ -961,6 +961,7 @@ pub fn run() {
             commands::syntax_detect_language,
             commands::syntax_detect_from_content,
             commands::syntax_get_language_config,
+            commands::syntax_get_all_language_configs,
             commands::syntax_tokenize,
             // Theme management
             commands::theme_list,

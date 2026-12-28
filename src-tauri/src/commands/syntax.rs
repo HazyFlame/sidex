@@ -123,6 +123,16 @@ fn detect_by_first_line(content: &str) -> Option<String> {
     None
 }
 
+/// Returns every built-in language configuration (comments, brackets,
+/// auto-closing pairs, indentation rules, folding markers) in one call.
+/// The workbench registers these with Monaco's language configuration
+/// service so editor features such as toggle-line-comment (Ctrl+/) work.
+#[allow(clippy::unnecessary_wraps)]
+#[tauri::command]
+pub fn syntax_get_all_language_configs() -> Result<Vec<LanguageConfiguration>, String> {
+    Ok(configs().to_vec())
+}
+
 #[allow(clippy::needless_pass_by_value)]
 #[tauri::command]
 pub fn syntax_get_language_config(language_id: String) -> Result<LanguageConfigResponse, String> {
